@@ -247,6 +247,29 @@
     ul.bullets { margin: 14px 0 0; padding-left: 1.15em; max-width: 42rem; }
     ul.bullets li { margin: 6px 0; padding-left: 0.2em; }
     ul.bullets li::marker { color: var(--muted); }
+    .project-fig { margin: 22px 0 0; max-width: 46rem; }
+    .project-fig img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #191a1c;
+    }
+    .project-fig figcaption { margin-top: 8px; font-size: 0.85rem; line-height: 1.5; color: var(--muted); }
+    .authorship {
+      margin: 18px 0 0;
+      max-width: 40rem;
+      padding: 10px 14px;
+      border-left: 2px solid var(--fit);
+      background: var(--surface);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      color: #cfcdc6;
+    }
+    .project-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 18px 0 0; }
+    .project-links a { color: var(--fit); font-size: 0.92rem; font-weight: 500; text-decoration: none; }
+    .project-links a:hover { text-decoration: underline; }
     .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
     .tags li {
       font-family: var(--mono);
@@ -370,7 +393,7 @@
       <header class="hero">
         <div>
           <h1><span>Carson</span><span>Chan</span></h1>
-          <p class="lead">I'm a statistics student at Purdue studying data science and an undergraduate research assistant building AI-ready databases for interface science. I've built a machine-learning study, a hackathon web app, and an alert system used by a National Honor Society chapter.</p>
+          <p class="lead">I'm a statistics student at Purdue studying data science and an undergraduate research assistant building AI-ready databases for interface science. I've built a clustering analysis of Michigan traffic accidents, a machine-learning study, a hackathon web app, and an alert system used by a National Honor Society chapter.</p>
           <div class="links">
             <a class="btn btn-primary" href="mailto:carson.chan2007@gmail.com">Email me</a>
             <a class="btn" href="https://github.com/carson7005" target="_blank" rel="noopener">GitHub</a>
@@ -434,6 +457,33 @@
         <div>
           <article class="project">
             <div class="row-head">
+              <h3>Michigan Traffic Accident Clustering</h3>
+              <span class="when">Nov. 2026</span>
+            </div>
+            <p class="context">Personal project</p>
+            <p class="summary">Groups Michigan traffic accidents by the conditions they happened in (weather, time, season, and road features) with PCA and K-means, then maps where each group shows up across the state.</p>
+            <ul class="bullets">
+              <li>Filtered a 500K-record sample of the Kaggle U.S. Accidents dataset to 10,518 Michigan accidents, then cleaned it by filling missing weather values and grouping 40+ weather labels into 7.</li>
+              <li>Engineered features including sine/cosine encodings for hour and month, log transforms of skewed duration and distance, and night, weekend, precipitation, and snow flags.</li>
+              <li>Implemented PCA from scratch with NumPy SVD, confirmed it matched scikit-learn's output, and kept 11 components (80% of variance).</li>
+              <li>Clustered the components into 7 accident profiles with K-means, choosing k with the elbow method, and named each cluster by the features that stood out most.</li>
+              <li>Mapped each cluster's share of county accidents with GeoPandas. Snow-visibility accidents made up 35–39% of crashes in Van Buren, Berrien, and Allegan counties along Lake Michigan.</li>
+            </ul>
+            <figure class="project-fig">
+              <img src="images/cluster_share_maps.png" width="1435" height="690" loading="lazy" alt="Seven maps of Michigan's Lower Peninsula, one per accident cluster, shading each county by that cluster's share of its accidents. The snow-visibility map is darkest in the southwest counties along Lake Michigan.">
+              <figcaption>Each cluster's share of county accidents (counties with 20+ accidents).</figcaption>
+            </figure>
+            <p class="authorship">I wrote all of the code myself, without AI generation, to practice pandas, NumPy, scikit-learn, and GeoPandas. The repo's README was written with help from Claude.</p>
+            <div class="project-links">
+              <a href="https://github.com/carson7005/michigan-accident-clustering" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+            </div>
+            <ul class="tags" aria-label="Technologies">
+              <li>Python</li><li>pandas</li><li>NumPy</li><li>scikit-learn</li><li>GeoPandas</li><li>Matplotlib</li>
+            </ul>
+          </article>
+
+          <article class="project">
+            <div class="row-head">
               <h3>California Housing Price Prediction</h3>
               <span class="when">May 2025</span>
             </div>
@@ -444,6 +494,9 @@
               <li>Improved model input quality with a preprocessing pipeline: null removal, one-hot encoding, log normalization of skewed features, and two engineered features.</li>
               <li>KNN performed best (R² = 0.68), about 6% ahead of the Decision Tree.</li>
             </ul>
+            <div class="project-links">
+              <a href="https://github.com/carson7005/Predicting-California-Housing-Prices---IB-Extended-Essay" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+            </div>
             <ul class="tags" aria-label="Technologies">
               <li>Python</li><li>scikit-learn</li><li>pandas</li><li>NumPy</li><li>Matplotlib</li>
             </ul>
@@ -454,12 +507,15 @@
               <h3>Boilerplate</h3>
               <span class="when">Oct. 2025</span>
             </div>
-            <p class="context">Hello World Hackathon, West Lafayette, IN</p>
+            <p class="context">Hello World Hackathon, West Lafayette, IN &middot; Team of 3</p>
             <p class="summary">A full-stack web app that brings Purdue's academic tools together in one AI-powered platform.</p>
             <ul class="bullets">
               <li>Built a full-stack web app unifying Purdue's academic tools, integrating the Brightspace API and Google Maps to deliver live assignment tracking.</li>
               <li>Developed a Purdue-specific AI assistant with the OpenAI API, tailoring LLM behavior to answer university-related student questions.</li>
             </ul>
+            <div class="project-links">
+              <a href="https://devpost.com/software/purdue-ai-assistant" target="_blank" rel="noopener">View on Devpost &rarr;</a>
+            </div>
             <ul class="tags" aria-label="Technologies">
               <li>Brightspace API</li><li>Google Maps</li><li>OpenAI API</li>
             </ul>
@@ -496,7 +552,7 @@
           </div>
           <div>
             <dt>Libraries</dt>
-            <dd>pandas, NumPy, scikit-learn, Matplotlib, plotnine, ASE</dd>
+            <dd>pandas, NumPy, scikit-learn, GeoPandas, Matplotlib, plotnine, ASE</dd>
           </div>
           <div>
             <dt>Tools</dt>
